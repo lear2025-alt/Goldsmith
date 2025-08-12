@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>سعر الذهب اليوم - محل الصائغ الذهبي</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #fffdf0; color: #333; font-family: 'Tajawal', sans-serif; }
+        .navbar { background-color: #000; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .navbar-brand, .nav-link { color: #d4af37 !important; transition: color 0.3s ease; }
+        .nav-link:hover { color: #ffd700 !important; text-shadow: 0 0 5px rgba(212,175,55,0.7); }
+        .navbar-toggler { border-color: #d4af37; }
+        .navbar-toggler-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28212, 175, 55, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e"); }
+        
+        /* تحسينات للهواتف */
+        @media (max-width: 768px) {
+            .navbar-collapse {
+                background-color: #000;
+                padding: 15px;
+                border-radius: 0 0 10px 10px;
+                box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            }
+            .nav-item {
+                margin-bottom: 10px;
+                border-bottom: 1px solid rgba(212,175,55,0.2);
+                padding-bottom: 5px;
+            }
+            .gold-price {
+                font-size: 1.8rem;
+            }
+        }
+        
+        .header { background-color: #000; color: #ffd700; padding: 30px; text-align: center; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .gold-price { color: #d4af37; font-size: 2.5rem; font-weight: bold; animation: fadeIn 2s ease-in-out; }
+        .gold-image {margin-top: 10px; width:auto ; animation: pulse 2s infinite; border-radius: 10px; box-shadow: 0 0 20px rgba(212,175,55,0.5); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+        .section { margin-top: 40px; padding: 20px; background: #fff; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.05); }
+        .footer { background-color: #000; color: #fff; padding: 20px; text-align: center; margin-top: 50px; }
+        .footer a { color: #d4af37; text-decoration: none; margin: 0 10px; }
+        .footer a:hover { color: #ffd700; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{{ url_for('index') }}">الصائغ الذهبي</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="{{ url_for('index') }}">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('login') }}">تسجيل الدخول</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- باقي المحتوى كما هو -->
+    <header class="header">
+        <h1>مرحباً بك في محل الصائغ الذهبي</h1>
+        <p>أفضل الأسعار والجودة في عالم الذهب</p>
+    </header>
+    <div class="container">
+        <div class="text-center section">
+            <h2 class="gold-price">سعر الأونصة اليوم: {{ ounce_price|round(2) }} دولار</h2>
+            <h2 class="gold-price">سعر الغرام (عيار 21): {{ gram_18_price|round(2) }} دولار</h2>
+            {% if image %}
+                <img src="{{ url_for('static', filename=image) }}" alt="صورة الذهب" class="img-fluid gold-image">
+            {% else %}
+            {% endif %}
+        </div>
+        <div class="section">
+            <h3>عن المحل</h3>
+            <p>محلنا متخصص في بيع وشراء الذهب والمجوهرات بأعلى معايير الجودة. لدينا تشكيلة واسعة من السبائك، الخواتم، الأساور، والقلادات المصنوعة يدوياً. نحن ملتزمون بتقديم أسعار تنافسية وخدمة عملاء ممتازة.</p>
+            <ul>
+                <li>سبائك ذهب نقي 24 قيراط</li>
+                <li>مجوهرات مصممة حسب الطلب</li>
+                <li>خدمات تصليح وتلميع</li>
+            </ul>
+        </div>
+        <div class="section">
+            <h3>موقعنا على الخريطة</h3>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d24837.01859411917!2d36.65616800199076!3d35.926619640544246!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x152508664354cbdf%3A0xc44836a7b49c636f!2z2KXYr9mE2KjYjCDYs9mI2LHZitin!5e1!3m2!1sar!2sus!4v1755005748498!5m2!1sar!2sus" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </div>
+    <footer class="footer">
+        <p>اتصل بنا: +966 123 456 789 | الإيميل: info@goldshop.com</p>
+        <a href="https://twitter.com/goldshop">تويتر</a> |
+        <a href="https://instagram.com/goldshop">إنستغرام</a> |
+        <a href="https://facebook.com/goldshop">فيسبوك</a>
+        <p>&copy; 2025 محل الصائغ الذهبي. جميع الحقوق محفوظة.</p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
